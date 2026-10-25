@@ -209,6 +209,7 @@ class PluginDescargas : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHa
     ): Map<String, Any?> {
         val gestor = contexto.packageManager
         val instalada = informacion?.let { obtenerInstalada(gestor, it.packageName) }
+        val huellas = informacion?.let { HuellasFirma.calcular(it) }
 
         return mapOf(
             "nombreArchivo" to archivo.name,
@@ -223,7 +224,10 @@ class PluginDescargas : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHa
                 (informacion?.services?.any { it.permission == permisoAccesibilidad } == true),
             "esAdministrador" to
                 (informacion?.receivers?.any { it.permission == permisoAdministrador } == true),
-            "firma" to informacion?.let { HuellasFirma.calcular(it).second.firstOrNull() },
+            "firma" to huellas?.second?.firstOrNull(),
+            "firmasSha1" to (huellas?.first ?: emptyList<String>()),
+            "firmasSha256" to (huellas?.second ?: emptyList<String>()),
+            "ruta" to archivo.absolutePath,
             "instalada" to (instalada != null),
             "firmaInstalada" to instalada?.let { HuellasFirma.calcular(it).second.firstOrNull() }
         )

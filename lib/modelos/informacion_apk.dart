@@ -13,6 +13,9 @@ class InformacionApk {
     required this.firma,
     required this.instalada,
     required this.firmaInstalada,
+    this.ruta,
+    this.firmasSha1 = const <String>[],
+    this.firmasSha256 = const <String>[],
   });
 
   final String nombreArchivo;
@@ -28,6 +31,9 @@ class InformacionApk {
   final String? firma;
   final bool instalada;
   final String? firmaInstalada;
+  final String? ruta;
+  final List<String> firmasSha1;
+  final List<String> firmasSha256;
 
   String get nombreMostrado => nombreApp ?? nombreArchivo;
 
@@ -57,6 +63,10 @@ class InformacionApk {
       firma: mapa['firma'] as String?,
       instalada: mapa['instalada'] as bool,
       firmaInstalada: mapa['firmaInstalada'] as String?,
+      ruta: mapa['ruta'] as String?,
+      firmasSha1: List<String>.from((mapa['firmasSha1'] as List?) ?? const []),
+      firmasSha256:
+          List<String>.from((mapa['firmasSha256'] as List?) ?? const []),
     );
   }
 }

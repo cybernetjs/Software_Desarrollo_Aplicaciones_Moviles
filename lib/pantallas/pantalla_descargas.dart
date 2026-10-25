@@ -90,7 +90,7 @@ class _EstadoPantallaDescargas extends State<PantallaDescargas>
           ),
           SizedBox(height: 12),
           _Nota(
-            'Analiza hasta 100 archivos APK de la carpeta Descargas, incluidas sus subcarpetas, sin enviarlos a ningún servidor.',
+            'Analiza hasta 100 archivos APK de la carpeta Descargas, incluidas sus subcarpetas.',
           ),
         ];
       case EstadoAnalisis.analizando:

@@ -4,6 +4,7 @@ import '../modelos/resultado_apk.dart';
 import '../tema/colores.dart';
 import '../tema/tema_aplicacion.dart';
 import 'etiqueta_nivel.dart';
+import 'tarjeta_virustotal.dart';
 
 class TarjetaResultadoApk extends StatelessWidget {
   const TarjetaResultadoApk({super.key, required this.resultado});
@@ -110,6 +111,12 @@ class TarjetaResultadoApk extends StatelessWidget {
               fontFamily: 'monospace',
               color: Colores.textoSecundario,
             ),
+          ),
+          const SizedBox(height: 16),
+          TarjetaVirusTotal(
+            sha256: informacion.sha256,
+            ruta: informacion.ruta,
+            compacta: true,
           ),
         ],
       ),

@@ -5,11 +5,13 @@ import '../controladores/controlador_analisis.dart';
 import '../controladores/controlador_apk.dart';
 import '../modelos/nivel_riesgo.dart';
 import '../modelos/resultado_apk.dart';
+import '../servicios/configuracion_virustotal.dart';
 import '../tema/colores.dart';
 import '../tema/tema_aplicacion.dart';
 import '../widgets/encabezado_pantalla.dart';
 import '../widgets/etiqueta_nivel.dart';
 import '../widgets/tarjeta_informacion.dart';
+import '../widgets/tarjeta_virustotal.dart';
 import '../widgets/titulo_seccion.dart';
 
 class PantallaEscanerApk extends StatelessWidget {
@@ -71,6 +73,12 @@ class PantallaEscanerApk extends StatelessWidget {
       ),
       const SizedBox(height: 12),
       _TarjetaHuella(sha256: informacion.sha256),
+      const SizedBox(height: 12),
+      TarjetaVirusTotal(
+        sha256: informacion.sha256,
+        ruta: informacion.ruta,
+        borrarAlTerminar: true,
+      ),
       const SizedBox(height: 24),
       const TituloSeccion('Análisis'),
       const SizedBox(height: 12),
@@ -114,9 +122,11 @@ class _NotaPrivacidad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text(
-      'El archivo se analiza dentro de tu teléfono y no se envía a ningún servidor.',
-      style: TextStyle(fontSize: 13, color: Colores.textoSecundario),
+    return Text(
+      ConfiguracionVirusTotal.disponible
+          ? 'Se analiza en tu teléfono y también se sube a un servicio en línea con más antivirus.'
+          : 'El archivo se analiza dentro de tu teléfono y no se envía a ningún servidor.',
+      style: const TextStyle(fontSize: 13, color: Colores.textoSecundario),
     );
   }
 }
@@ -235,11 +245,6 @@ class _TarjetaHuella extends StatelessWidget {
             onPressed: () => _copiar(context),
             icon: const Icon(Icons.copy, size: 18),
             label: const Text('Copiar'),
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            'Pégala en virustotal.com para ver si otros motores la detectan.',
-            style: TextStyle(fontSize: 12, color: Colores.textoSecundario),
           ),
         ],
       ),

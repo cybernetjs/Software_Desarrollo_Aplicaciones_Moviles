@@ -144,8 +144,9 @@ class PluginApk : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler,
                 informacion,
                 temporal.absolutePath
             )
-        } finally {
+        } catch (error: Exception) {
             temporal.delete()
+            throw error
         }
     }
 
@@ -241,6 +242,7 @@ class PluginApk : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler,
     ): Map<String, Any?> {
         val gestor = contexto.packageManager
         val instalada = informacion?.let { obtenerInstalada(gestor, it.packageName) }
+        val huellas = informacion?.let { HuellasFirma.calcular(it) }
 
         return mapOf(
             "nombreArchivo" to obtenerNombreArchivo(contexto, uri),
@@ -256,6 +258,9 @@ class PluginApk : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler,
             "esAdministrador" to
                 (informacion?.receivers?.any { it.permission == permisoAdministrador } == true),
             "firma" to informacion?.let { obtenerFirma(it) },
+            "firmasSha1" to (huellas?.first ?: emptyList<String>()),
+            "firmasSha256" to (huellas?.second ?: emptyList<String>()),
+            "ruta" to ruta,
             "instalada" to (instalada != null),
             "firmaInstalada" to instalada?.let { obtenerFirma(it) }
         )
