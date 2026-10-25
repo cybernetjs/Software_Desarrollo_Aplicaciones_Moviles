@@ -34,8 +34,30 @@ class ServicioVirusTotal {
   static const int _codigoArchivoGrande = 413;
   static const int _codigoDemasiadasPeticiones = 429;
 
+  static final RegExp _formatoHuella = RegExp(r'^[a-fA-F0-9]{64}$');
+
   final String _direccionApi;
   final List<DateTime> _consultasRecientes = [];
+
+  Future<ResultadoVirusTotal?> consultarArchivo({
+    required String sha256,
+    required String clave,
+  }) async {
+    if (!_formatoHuella.hasMatch(sha256)) {
+      throw const ErrorVirusTotal('La huella del archivo no es válida.');
+    }
+
+    final respuesta = await _pedir('$_direccionApi/files/${sha256.toLowerCase()}', clave);
+    if (respuesta.codigo == HttpStatus.notFound) return null;
+    if (respuesta.codigo != HttpStatus.ok) throw _errorPorCodigo(respuesta.codigo);
+
+    final atributos = _atributosDe(respuesta.cuerpo);
+    return _construirResultado(
+      sha256,
+      atributos['last_analysis_stats'],
+      atributos['last_analysis_results'],
+    );
+  }
 
   Future<String> subirArchivo({
     required File archivo,
@@ -65,20 +87,10 @@ class ServicioVirusTotal {
     final respuesta = await _pedir(direccion, clave);
     if (respuesta.codigo != HttpStatus.ok) throw _errorPorCodigo(respuesta.codigo);
 
-    final atributos = _datosDe(respuesta.cuerpo)['attributes'];
-    if (atributos is! Map) throw const ErrorVirusTotal(_mensajeFormato);
+    final atributos = _atributosDe(respuesta.cuerpo);
     if (atributos['status'] != 'completed') return null;
 
-    final estadisticas = atributos['stats'];
-    if (estadisticas is! Map) throw const ErrorVirusTotal(_mensajeFormato);
-
-    return ResultadoVirusTotal(
-      sha256: sha256,
-      maliciosos: _entero(estadisticas['malicious']),
-      sospechosos: _entero(estadisticas['suspicious']),
-      inofensivos: _entero(estadisticas['harmless']),
-      sinDetectar: _entero(estadisticas['undetected']),
-    );
+    return _construirResultado(sha256, atributos['stats'], atributos['results']);
   }
 
   Future<String> _pedirDireccionDeSubida(String clave) async {
@@ -216,6 +228,57 @@ class ServicioVirusTotal {
       default:
         return ErrorVirusTotal('El servicio respondió con el código $codigo.');
     }
+  }
+
+  ResultadoVirusTotal _construirResultado(
+    String sha256,
+    Object? estadisticas,
+    Object? resultados,
+  ) {
+    if (estadisticas is! Map) throw const ErrorVirusTotal(_mensajeFormato);
+
+    return ResultadoVirusTotal(
+      sha256: sha256,
+      maliciosos: _entero(estadisticas['malicious']),
+      sospechosos: _entero(estadisticas['suspicious']),
+      inofensivos: _entero(estadisticas['harmless']),
+      sinDetectar: _entero(estadisticas['undetected']),
+      detecciones: _leerDetecciones(resultados),
+    );
+  }
+
+  List<DeteccionAntivirus> _leerDetecciones(Object? resultados) {
+    if (resultados is! Map) return const [];
+
+    final detecciones = <DeteccionAntivirus>[];
+    for (final entrada in resultados.values) {
+      if (entrada is! Map) continue;
+
+      final categoria = entrada['category'];
+      if (categoria != 'malicious' && categoria != 'suspicious') continue;
+
+      final antivirus = entrada['engine_name'];
+      final amenaza = entrada['result'];
+      detecciones.add(
+        DeteccionAntivirus(
+          antivirus: antivirus is String ? antivirus : 'Un antivirus',
+          amenaza: amenaza is String ? amenaza : '',
+          sospechosa: categoria == 'suspicious',
+        ),
+      );
+    }
+
+    detecciones.sort((a, b) {
+      if (a.sospechosa != b.sospechosa) return a.sospechosa ? 1 : -1;
+      return a.antivirus.compareTo(b.antivirus);
+    });
+    return detecciones;
+  }
+
+  Map<dynamic, dynamic> _atributosDe(String cuerpo) {
+    final atributos = _datosDe(cuerpo)['attributes'];
+    if (atributos is! Map) throw const ErrorVirusTotal(_mensajeFormato);
+    return atributos;
   }
 
   Map<dynamic, dynamic> _datosDe(String cuerpo) {

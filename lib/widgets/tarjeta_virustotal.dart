@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../controladores/controlador_virustotal.dart';
 import '../modelos/nivel_riesgo.dart';
 import '../modelos/resultado_virustotal.dart';
+import '../servicios/explicador_amenazas.dart';
 import '../tema/colores.dart';
 import '../tema/tema_aplicacion.dart';
 
@@ -51,16 +51,10 @@ class _EstadoTarjetaVirusTotal extends State<TarjetaVirusTotal> {
     );
   }
 
-  Future<void> _copiarEnlace(String enlace) async {
-    await Clipboard.setData(ClipboardData(text: enlace));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Enlace copiado')));
-  }
-
   String _textoDe(EtapaEnLinea etapa) {
     switch (etapa) {
+      case EtapaEnLinea.revisando:
+        return 'Revisando el archivo...';
       case EtapaEnLinea.subiendo:
         return 'Subiendo el archivo...';
       case EtapaEnLinea.analizando:
@@ -87,10 +81,7 @@ class _EstadoTarjetaVirusTotal extends State<TarjetaVirusTotal> {
           ],
         ),
       if (etapa == null && resultado != null)
-        _ResumenAnalisis(
-          resultado: resultado,
-          alCopiarEnlace: () => _copiarEnlace(resultado.enlace),
-        ),
+        _ResumenAnalisis(resultado: resultado),
       if (etapa == null && error != null) ...[
         Text(
           error,
@@ -123,7 +114,7 @@ class _EstadoTarjetaVirusTotal extends State<TarjetaVirusTotal> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'ANÁLISIS EN LÍNEA',
+              'ANÁLISIS',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -150,13 +141,11 @@ class _EstadoTarjetaVirusTotal extends State<TarjetaVirusTotal> {
 }
 
 class _ResumenAnalisis extends StatelessWidget {
-  const _ResumenAnalisis({
-    required this.resultado,
-    required this.alCopiarEnlace,
-  });
+  const _ResumenAnalisis({required this.resultado});
+
+  static const int _maximoVisibles = 3;
 
   final ResultadoVirusTotal resultado;
-  final VoidCallback alCopiarEnlace;
 
   bool get _sinDatos => resultado.totalMotores == 0;
 
@@ -180,15 +169,62 @@ class _ResumenAnalisis extends StatelessWidget {
     return 'Ningún antivirus lo marcó como peligroso';
   }
 
-  List<String> get _detalles {
+  Widget _construirDeteccion(DeteccionAntivirus deteccion) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Text.rich(
+        TextSpan(
+          style: const TextStyle(
+            fontSize: 13,
+            height: 1.4,
+            color: Colores.textoSecundario,
+          ),
+          children: [
+            TextSpan(
+              text: deteccion.antivirus,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: Colores.textoPrincipal,
+              ),
+            ),
+            if (deteccion.amenaza.isNotEmpty)
+              TextSpan(text: ': ${deteccion.amenaza}'),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _construirDetalles() {
+    if (_sinDatos) return const [];
+
+    if (!resultado.tieneDetecciones) {
+      return [
+        const SizedBox(height: 6),
+        _Nota('Lo revisaron ${resultado.totalMotores} antivirus.'),
+      ];
+    }
+
+    final detecciones = resultado.detecciones;
+    final restantes = detecciones.length - _maximoVisibles;
+
     return [
-      if (!_sinDatos && !resultado.tieneDetecciones)
-        'Lo revisaron ${resultado.totalMotores} antivirus.',
-      if (resultado.maliciosos > 0 && resultado.sospechosos > 0)
-        '${resultado.sospechosos} más lo ven sospechoso.',
-      if (resultado.maliciosos > 0 &&
-          resultado.maliciosos < ResultadoVirusTotal.umbralAlto)
-        'Son pocos, puede ser una falsa alarma.',
+      const SizedBox(height: 6),
+      for (final deteccion in detecciones.take(_maximoVisibles))
+        _construirDeteccion(deteccion),
+      if (restantes > 0) ...[
+        const SizedBox(height: 6),
+        _Nota('y $restantes más.'),
+      ],
+      const SizedBox(height: 10),
+      Text(
+        'Por qué puede ser peligroso: ${ExplicadorAmenazas.explicar(detecciones)}.',
+        style: const TextStyle(
+          fontSize: 13,
+          height: 1.4,
+          color: Colores.textoPrincipal,
+        ),
+      ),
     ];
   }
 
@@ -226,16 +262,7 @@ class _ResumenAnalisis extends StatelessWidget {
             ),
           ],
         ),
-        for (final detalle in _detalles) ...[
-          const SizedBox(height: 6),
-          _Nota(detalle),
-        ],
-        const SizedBox(height: 4),
-        TextButton.icon(
-          onPressed: alCopiarEnlace,
-          icon: const Icon(Icons.link, size: 18),
-          label: const Text('Copiar enlace'),
-        ),
+        ..._construirDetalles(),
       ],
     );
   }

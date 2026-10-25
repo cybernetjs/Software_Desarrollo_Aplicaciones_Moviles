@@ -6,21 +6,27 @@ import '../modelos/resultado_virustotal.dart';
 import '../servicios/configuracion_virustotal.dart';
 import '../servicios/servicio_virustotal.dart';
 
-enum EtapaEnLinea { subiendo, analizando }
+enum EtapaEnLinea { revisando, subiendo, analizando }
 
 class ControladorVirusTotal extends ChangeNotifier {
-  ControladorVirusTotal({ServicioVirusTotal? servicio, String? clave})
-      : _servicio = servicio ?? ServicioVirusTotal(),
-        _clave = clave ?? ConfiguracionVirusTotal.clave;
+  ControladorVirusTotal({
+    ServicioVirusTotal? servicio,
+    String? clave,
+    bool subirSiempre = false,
+  })  : _servicio = servicio ?? ServicioVirusTotal(),
+        _clave = clave ?? ConfiguracionVirusTotal.clave,
+        _subirSiempre = subirSiempre;
 
   static final ControladorVirusTotal compartido = ControladorVirusTotal();
 
-  static const Duration _pausaEntreRevisiones = Duration(seconds: 20);
-  static const int _maximoRevisiones = 18;
+  static const Duration _primeraPausa = Duration(seconds: 8);
+  static const Duration _pausaEntreRevisiones = Duration(seconds: 15);
+  static const int _maximoRevisiones = 20;
   static const int _tamanoMaximo = 100 * 1024 * 1024;
 
   final ServicioVirusTotal _servicio;
   final String _clave;
+  final bool _subirSiempre;
   final Map<String, ResultadoVirusTotal> _resultados = {};
   final Map<String, String> _errores = {};
   final Map<String, EtapaEnLinea> _etapas = {};
@@ -41,10 +47,13 @@ class ControladorVirusTotal extends ChangeNotifier {
     if (!repetir && _resultados.containsKey(sha256)) return;
 
     _errores.remove(sha256);
-    _cambiarEtapa(sha256, EtapaEnLinea.subiendo);
+    _cambiarEtapa(
+      sha256,
+      _subirSiempre ? EtapaEnLinea.subiendo : EtapaEnLinea.revisando,
+    );
 
     try {
-      _resultados[sha256] = await _subirYEsperar(sha256, ruta);
+      _resultados[sha256] = await _obtenerResultado(sha256, ruta);
       if (borrarAlTerminar) await _borrar(ruta);
     } on ErrorVirusTotal catch (error) {
       _errores[sha256] = error.mensaje;
@@ -54,6 +63,14 @@ class ControladorVirusTotal extends ChangeNotifier {
       _etapas.remove(sha256);
       notifyListeners();
     }
+  }
+
+  Future<ResultadoVirusTotal> _obtenerResultado(String sha256, String ruta) async {
+    if (!_subirSiempre) {
+      final conocido = await _servicio.consultarArchivo(sha256: sha256, clave: _clave);
+      if (conocido != null) return conocido;
+    }
+    return _subirYEsperar(sha256, ruta);
   }
 
   Future<ResultadoVirusTotal> _subirYEsperar(String sha256, String ruta) async {
@@ -69,6 +86,7 @@ class ControladorVirusTotal extends ChangeNotifier {
       );
     }
 
+    _cambiarEtapa(sha256, EtapaEnLinea.subiendo);
     final identificador = await _servicio.subirArchivo(
       archivo: archivo,
       clave: _clave,
@@ -76,7 +94,9 @@ class ControladorVirusTotal extends ChangeNotifier {
 
     _cambiarEtapa(sha256, EtapaEnLinea.analizando);
     for (var revision = 0; revision < _maximoRevisiones; revision++) {
-      await Future<void>.delayed(_pausaEntreRevisiones);
+      await Future<void>.delayed(
+        revision == 0 ? _primeraPausa : _pausaEntreRevisiones,
+      );
 
       final resultado = await _servicio.consultarAnalisis(
         identificador: identificador,
