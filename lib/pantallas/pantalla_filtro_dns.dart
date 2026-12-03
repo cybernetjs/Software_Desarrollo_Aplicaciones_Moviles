@@ -97,10 +97,6 @@ class _EstadoPantallaFiltroDns extends State<PantallaFiltroDns>
         icon: const Icon(Icons.delete_outline, size: 18),
         label: const Text('Limpiar registro'),
       ),
-      const SizedBox(height: 10),
-      const _Nota(
-        'El registro se guarda solo en la memoria de la app y se borra al cerrarla.',
-      ),
     ];
   }
 
@@ -119,7 +115,6 @@ class _EstadoPantallaFiltroDns extends State<PantallaFiltroDns>
             children: [
               const EncabezadoPantalla(
                 titulo: 'Filtro DNS',
-                subtitulo: 'Dominios que consulta cada app',
               ),
               const SizedBox(height: 20),
               _TarjetaInterruptor(
@@ -137,21 +132,12 @@ class _EstadoPantallaFiltroDns extends State<PantallaFiltroDns>
               if (_controlador.dnsPrivadoEstricto) ...[
                 const SizedBox(height: 12),
                 const Text(
-                  'El DNS privado de Android está en modo estricto: las apps lo usan y se saltan este filtro. Cámbialo a Automático en Ajustes > Red.',
+                  'Tu DNS privado está en modo estricto y se salta el filtro. Cámbialo a Automático en Ajustes > Red.',
                   style: TextStyle(fontSize: 13, color: Colores.advertencia),
                 ),
               ],
-              const SizedBox(height: 12),
-              const _Nota(
-                'Solo puede haber una VPN activa: al encender el filtro, el firewall se apaga.',
-              ),
               const SizedBox(height: 24),
-              if (hayActividad)
-                ..._construirActividad()
-              else
-                const _Nota(
-                  'Enciende el filtro para ver qué dominios consulta cada app y bloquear los de stalkerware conocido.',
-                ),
+              if (hayActividad) ..._construirActividad(),
             ],
           );
         },
@@ -217,24 +203,6 @@ class _TarjetaInterruptor extends StatelessWidget {
           ),
           Switch(value: activo, onChanged: ocupado ? null : alCambiar),
         ],
-      ),
-    );
-  }
-}
-
-class _Nota extends StatelessWidget {
-  const _Nota(this.texto);
-
-  final String texto;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      texto,
-      style: const TextStyle(
-        fontSize: 13,
-        height: 1.4,
-        color: Colores.textoSecundario,
       ),
     );
   }

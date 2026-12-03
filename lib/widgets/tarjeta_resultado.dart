@@ -65,7 +65,7 @@ class TarjetaResultado extends StatelessWidget {
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'No se encontraron señales de riesgo',
+                    'Sin señales de riesgo',
                     style: TextStyle(
                       fontSize: 13,
                       color: Colores.textoPrincipal,

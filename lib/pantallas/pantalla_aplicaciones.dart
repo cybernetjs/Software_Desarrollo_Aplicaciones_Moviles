@@ -98,7 +98,6 @@ class PantallaAplicaciones extends StatelessWidget {
           children: [
             const EncabezadoPantalla(
               titulo: 'Aplicaciones',
-              subtitulo: 'Permisos y riesgos de lo instalado',
             ),
             const SizedBox(height: 20),
             ..._construirContenido(),

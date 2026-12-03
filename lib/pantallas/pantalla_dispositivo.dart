@@ -91,7 +91,6 @@ class PantallaDispositivo extends StatelessWidget {
           children: [
             const EncabezadoPantalla(
               titulo: 'Dispositivo',
-              subtitulo: 'Estado de seguridad del equipo',
             ),
             const SizedBox(height: 20),
             ..._construirContenido(),

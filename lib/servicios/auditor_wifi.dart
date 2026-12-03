@@ -41,9 +41,9 @@ class AuditorWifi {
   String _describirCifrado(String nombre, TipoSeguridad seguridad) {
     switch (seguridad) {
       case TipoSeguridad.abierta:
-        return '$nombre no tiene contraseña: cualquiera puede ver tu tráfico';
+        return '$nombre no tiene contraseña';
       case TipoSeguridad.wep:
-        return '$nombre usa WEP, un cifrado roto que se vulnera en minutos';
+        return '$nombre usa WEP, un cifrado inseguro';
       case TipoSeguridad.wpa:
         return '$nombre usa WPA, un cifrado antiguo';
       default:
@@ -59,7 +59,7 @@ class AuditorWifi {
       titulo: 'Redes abiertas',
       detalle: cantidad == 0
           ? 'No hay redes sin contraseña cerca'
-          : 'Hay $cantidad ${cantidad == 1 ? 'red' : 'redes'} sin contraseña cerca: evita conectarte',
+          : 'Hay $cantidad ${cantidad == 1 ? 'red' : 'redes'} sin contraseña cerca',
       nivel: cantidad == 0 ? NivelRiesgo.bajo : NivelRiesgo.medio,
       icono: Icons.lock_open,
     );
@@ -73,7 +73,7 @@ class AuditorWifi {
       titulo: 'Cifrado obsoleto',
       detalle: cantidad == 0
           ? 'No hay redes con WEP o WPA cerca'
-          : 'Hay $cantidad ${cantidad == 1 ? 'red' : 'redes'} con WEP o WPA, fáciles de vulnerar',
+          : 'Hay $cantidad ${cantidad == 1 ? 'red' : 'redes'} con WEP o WPA',
       nivel: cantidad == 0 ? NivelRiesgo.bajo : NivelRiesgo.medio,
       icono: Icons.no_encryption,
     );
@@ -96,7 +96,7 @@ class AuditorWifi {
     return VerificacionSeguridad(
       titulo: 'Posibles redes falsas',
       detalle: sospechosas.isEmpty
-          ? 'No se detectaron redes que imiten a otras'
+          ? 'No hay redes repetidas sospechosas'
           : 'Mismo nombre con y sin contraseña: ${sospechosas.join(', ')}',
       nivel: sospechosas.isEmpty ? NivelRiesgo.bajo : NivelRiesgo.medio,
       icono: Icons.copy_all,

@@ -89,7 +89,6 @@ class PantallaWifi extends StatelessWidget {
           children: [
             const EncabezadoPantalla(
               titulo: 'Redes WiFi',
-              subtitulo: 'Escaneo y análisis de red',
             ),
             const SizedBox(height: 20),
             FilledButton(

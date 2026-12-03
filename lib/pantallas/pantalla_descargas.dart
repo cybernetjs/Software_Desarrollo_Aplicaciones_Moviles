@@ -57,10 +57,6 @@ class _EstadoPantallaDescargas extends State<PantallaDescargas>
           onPressed: _controlador.abrirAjustes,
           child: const Text('Conceder acceso a archivos'),
         ),
-        const SizedBox(height: 12),
-        const _Nota(
-          'Android pide un permiso especial para leer la carpeta Descargas. En la pantalla que se abre, activa el acceso para esta app y vuelve aquí.',
-        ),
         const SizedBox(height: 24),
       ];
     }
@@ -87,10 +83,6 @@ class _EstadoPantallaDescargas extends State<PantallaDescargas>
               FilaInformacion('Ubicación', 'Descargas'),
               FilaInformacion('Estado', 'Sin revisar'),
             ],
-          ),
-          SizedBox(height: 12),
-          _Nota(
-            'Analiza hasta 100 archivos APK de la carpeta Descargas, incluidas sus subcarpetas.',
           ),
         ];
       case EstadoAnalisis.analizando:
@@ -183,7 +175,6 @@ class _EstadoPantallaDescargas extends State<PantallaDescargas>
             children: [
               const EncabezadoPantalla(
                 titulo: 'Revisar descargas',
-                subtitulo: 'Analiza los APK que bajaste a tu teléfono',
               ),
               const SizedBox(height: 20),
               ..._construirAccion(),

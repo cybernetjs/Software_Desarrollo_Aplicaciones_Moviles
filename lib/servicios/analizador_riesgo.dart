@@ -34,37 +34,37 @@ class AnalizadorRiesgo {
       },
       puntos: 2,
       icono: Icons.sms,
-      motivo: 'Puede leer o enviar mensajes SMS',
+      motivo: 'Lee o envía SMS',
     ),
     (
       permisos: {'android.permission.RECORD_AUDIO'},
       puntos: 1,
       icono: Icons.mic,
-      motivo: 'Puede grabar audio con el micrófono',
+      motivo: 'Puede usar el micrófono',
     ),
     (
       permisos: {'android.permission.ACCESS_BACKGROUND_LOCATION'},
       puntos: 2,
       icono: Icons.location_on,
-      motivo: 'Puede conocer tu ubicación en segundo plano',
+      motivo: 'Ve tu ubicación en segundo plano',
     ),
     (
       permisos: {'android.permission.READ_CALL_LOG'},
       puntos: 1,
       icono: Icons.call,
-      motivo: 'Puede leer el registro de llamadas',
+      motivo: 'Lee tu registro de llamadas',
     ),
     (
       permisos: {'android.permission.SYSTEM_ALERT_WINDOW'},
       puntos: 2,
       icono: Icons.layers,
-      motivo: 'Puede dibujar contenido sobre otras aplicaciones',
+      motivo: 'Puede mostrarse encima de otras apps',
     ),
     (
       permisos: {'android.permission.REQUEST_INSTALL_PACKAGES'},
       puntos: 1,
       icono: Icons.install_mobile,
-      motivo: 'Puede solicitar la instalación de otras aplicaciones',
+      motivo: 'Puede pedir instalar otras apps',
     ),
   ];
 
@@ -84,7 +84,7 @@ class AnalizadorRiesgo {
       motivos.add(
         const MotivoRiesgo(
           Icons.storefront,
-          'Fue instalada fuera de una tienda confiable',
+          'No viene de una tienda confiable',
         ),
       );
     }
@@ -115,21 +115,21 @@ class AnalizadorRiesgo {
       sumar(
         3,
         Icons.accessibility_new,
-        'Puede leer y controlar la pantalla mediante accesibilidad',
+        'Usa accesibilidad: puede leer la pantalla',
       );
     }
     if (esAdministrador) {
       sumar(
         3,
         Icons.admin_panel_settings,
-        'Puede actuar como administrador del dispositivo',
+        'Es administrador del dispositivo',
       );
     }
     if (!tieneIcono) {
       sumar(
         3,
         Icons.visibility_off,
-        'No muestra un ícono en el menú de aplicaciones',
+        'No tiene ícono en el menú',
       );
     }
     for (final regla in _reglasPermisos) {

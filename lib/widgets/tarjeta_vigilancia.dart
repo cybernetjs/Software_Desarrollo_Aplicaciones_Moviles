@@ -69,7 +69,7 @@ class TarjetaVigilancia extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       activa
-                          ? 'Activa · te avisa cuando se instala una app'
+                          ? 'Activa'
                           : 'Desactivada',
                       style: const TextStyle(
                         fontSize: 13,
@@ -88,7 +88,7 @@ class TarjetaVigilancia extends StatelessWidget {
           if (activa && !controlador.notificacionesActivas) ...[
             const SizedBox(height: 12),
             const Text(
-              'Las notificaciones están desactivadas: verás las apps nuevas al abrir esta app.',
+              'Notificaciones desactivadas. Verás las apps nuevas al abrir la app.',
               style: TextStyle(fontSize: 12, color: Colores.textoSecundario),
             ),
           ],

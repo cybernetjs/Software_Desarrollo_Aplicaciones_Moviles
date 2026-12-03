@@ -112,7 +112,6 @@ class PantallaFirewall extends StatelessWidget {
           children: [
             const EncabezadoPantalla(
               titulo: 'Firewall',
-              subtitulo: 'Controla qué apps pueden usar internet',
             ),
             const SizedBox(height: 20),
             ..._construirContenido(),

@@ -68,10 +68,6 @@ class PantallaStalkerware extends StatelessWidget {
             titulo: 'Revisión',
             filas: [FilaInformacion('Estado', 'Sin revisar')],
           ),
-          SizedBox(height: 12),
-          _Nota(
-            'Compara tus apps con una lista pública de stalkerware conocido y busca apps ocultas con acceso a ubicación, mensajes, micrófono o administración del dispositivo.',
-          ),
         ];
       case EstadoAnalisis.analizando:
         return const [
@@ -113,11 +109,7 @@ class PantallaStalkerware extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 12),
-      if (hallazgos.isEmpty)
-        const _Nota(
-          'Esto no garantiza que tu teléfono esté libre de stalkerware: la lista de referencia no es completa.',
-        )
-      else ...[
+      if (hallazgos.isNotEmpty) ...[
         const _AvisoSeguridad(),
         const SizedBox(height: 24),
         TituloSeccion('Apps sospechosas (${hallazgos.length})'),
@@ -144,7 +136,6 @@ class PantallaStalkerware extends StatelessWidget {
             children: [
               const EncabezadoPantalla(
                 titulo: 'Detector de stalkerware',
-                subtitulo: 'Busca apps espía instaladas sin tu permiso',
               ),
               const SizedBox(height: 20),
               FilledButton(
@@ -191,13 +182,6 @@ class _TarjetaVeredicto extends StatelessWidget {
     return total == 1 ? '1 app sospechosa' : '$total apps sospechosas';
   }
 
-  String get _detalle {
-    if (total == 0) {
-      return 'No hay coincidencias ni apps ocultas con poderes de espionaje';
-    }
-    return 'Revisa cada una antes de actuar';
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -225,14 +209,6 @@ class _TarjetaVeredicto extends StatelessWidget {
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: Colores.textoPrincipal,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  _detalle,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Colores.textoSecundario,
                   ),
                 ),
               ],
@@ -274,7 +250,7 @@ class _AvisoSeguridad extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Si crees que alguien te vigila, borrar la app puede avisarle. Piensa si es seguro hacerlo y, si estás en riesgo, busca apoyo de una organización especializada o de las autoridades.',
+                  'Borrar la app puede avisar a quien te vigila.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.4,
@@ -283,16 +259,7 @@ class _AvisoSeguridad extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Si no te deja desinstalarla, desactiva primero su permiso de administrador del dispositivo en Ajustes > Seguridad.',
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.4,
-                    color: Colores.textoSecundario,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Información para personas afectadas: stopstalkerware.org',
+                  'Si no te deja, quítale el permiso de administrador en Ajustes > Seguridad.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.4,

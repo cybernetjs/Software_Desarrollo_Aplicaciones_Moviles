@@ -3,9 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../controladores/controlador_analisis.dart';
 import '../controladores/controlador_apk.dart';
-import '../modelos/nivel_riesgo.dart';
 import '../modelos/resultado_apk.dart';
-import '../servicios/configuracion_virustotal.dart';
 import '../tema/colores.dart';
 import '../tema/tema_aplicacion.dart';
 import '../widgets/encabezado_pantalla.dart';
@@ -27,8 +25,6 @@ class PantallaEscanerApk extends StatelessWidget {
             titulo: 'Archivo',
             filas: [FilaInformacion('Estado', 'Sin analizar')],
           ),
-          SizedBox(height: 12),
-          _NotaPrivacidad(),
         ];
       case EstadoAnalisis.analizando:
         return const [
@@ -100,7 +96,6 @@ class PantallaEscanerApk extends StatelessWidget {
             children: [
               const EncabezadoPantalla(
                 titulo: 'Escáner de APK',
-                subtitulo: 'Analiza un archivo antes de instalarlo',
               ),
               const SizedBox(height: 20),
               FilledButton(
@@ -117,35 +112,10 @@ class PantallaEscanerApk extends StatelessWidget {
   }
 }
 
-class _NotaPrivacidad extends StatelessWidget {
-  const _NotaPrivacidad();
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      ConfiguracionVirusTotal.disponible
-          ? 'Se analiza en tu teléfono y también se sube a un servicio en línea con más antivirus.'
-          : 'El archivo se analiza dentro de tu teléfono y no se envía a ningún servidor.',
-      style: const TextStyle(fontSize: 13, color: Colores.textoSecundario),
-    );
-  }
-}
-
 class _TarjetaVeredicto extends StatelessWidget {
   const _TarjetaVeredicto({required this.resultado});
 
   final ResultadoApk resultado;
-
-  String _describir(NivelRiesgo nivel) {
-    switch (nivel) {
-      case NivelRiesgo.bajo:
-        return 'Sin señales de riesgo en este análisis';
-      case NivelRiesgo.medio:
-        return 'Revisa los motivos antes de instalarlo';
-      case NivelRiesgo.alto:
-        return 'No lo instales si no confías en su origen';
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -178,14 +148,6 @@ class _TarjetaVeredicto extends StatelessWidget {
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: Colores.textoPrincipal,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  _describir(nivel),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Colores.textoSecundario,
                   ),
                 ),
               ],
@@ -272,7 +234,7 @@ class _ListaMotivos extends StatelessWidget {
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'No se encontraron señales de riesgo',
+                    'Sin señales de riesgo',
                     style: TextStyle(fontSize: 13, color: Colores.textoPrincipal),
                   ),
                 ),

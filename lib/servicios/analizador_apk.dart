@@ -37,13 +37,13 @@ class AnalizadorApk {
     }
 
     if (_baseFirmas.esMalwareConocido(informacion.sha256)) {
-      sumar(10, Icons.bug_report, 'Coincide con una firma de malware conocido');
+      sumar(10, Icons.bug_report, 'Es un malware conocido');
     }
     if (_firmaDistintaDeLaInstalada(informacion)) {
       sumar(
         8,
         Icons.fingerprint,
-        'Su firma no coincide con la de la app ya instalada con el mismo paquete',
+        'La firma es distinta a la de la app instalada',
       );
     }
     if (informacion.firma == null) {
@@ -80,7 +80,7 @@ class AnalizadorApk {
       motivos: const [
         MotivoRiesgo(
           Icons.inventory_2,
-          'Es un paquete de varios APK que todavía no se puede analizar a fondo',
+          'Paquete de varios APK: aún no se analiza a fondo',
         ),
       ],
     );

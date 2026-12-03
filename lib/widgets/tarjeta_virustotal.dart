@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../controladores/controlador_virustotal.dart';
 import '../modelos/nivel_riesgo.dart';
 import '../modelos/resultado_virustotal.dart';
-import '../servicios/explicador_amenazas.dart';
 import '../tema/colores.dart';
 import '../tema/tema_aplicacion.dart';
 
@@ -216,15 +215,6 @@ class _ResumenAnalisis extends StatelessWidget {
         const SizedBox(height: 6),
         _Nota('y $restantes más.'),
       ],
-      const SizedBox(height: 10),
-      Text(
-        'Por qué puede ser peligroso: ${ExplicadorAmenazas.explicar(detecciones)}.',
-        style: const TextStyle(
-          fontSize: 13,
-          height: 1.4,
-          color: Colores.textoPrincipal,
-        ),
-      ),
     ];
   }
 

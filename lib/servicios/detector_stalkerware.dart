@@ -48,8 +48,8 @@ class DetectorStalkerware {
         MotivoRiesgo(
           Icons.policy,
           coincidencia.esWatchware
-              ? 'Coincide con ${coincidencia.nombre}, una app de monitoreo conocida'
-              : 'Coincide con ${coincidencia.nombre}, una app de stalkerware conocida',
+              ? 'Es ${coincidencia.nombre}, una app de monitoreo conocida'
+              : 'Es ${coincidencia.nombre}, una app de stalkerware conocida',
         ),
       );
     }

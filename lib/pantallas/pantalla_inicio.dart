@@ -16,7 +16,7 @@ typedef _DescripcionEstado = ({
   Color color,
   IconData icono,
   String titulo,
-  String subtitulo,
+  String? subtitulo,
 });
 
 class PantallaInicio extends StatelessWidget {
@@ -48,7 +48,7 @@ class PantallaInicio extends StatelessWidget {
           color: Colores.primarioClaro,
           icono: Icons.shield_outlined,
           titulo: 'Listo para analizar',
-          subtitulo: 'Revisa tus apps, el stalkerware y la seguridad del equipo',
+          subtitulo: null,
         );
       case EstadoAnalisis.analizando:
         return (
@@ -73,30 +73,29 @@ class PantallaInicio extends StatelessWidget {
   _DescripcionEstado _describirResultado() {
     final total = completo.totalPorRevisar;
     final atencion = total == 1
-        ? '1 elemento requiere tu atención'
-        : '$total elementos requieren tu atención';
+        ? '1 cosa por revisar'
+        : '$total cosas por revisar';
 
     switch (completo.nivelGeneral) {
       case NivelRiesgo.bajo:
         return (
           color: Colores.seguro,
           icono: Icons.verified_user,
-          titulo: 'Sin riesgos detectados',
-          subtitulo:
-              'Se revisaron ${completo.totalAplicacionesRevisadas} apps, el stalkerware y el equipo',
+          titulo: 'Todo en orden',
+          subtitulo: null,
         );
       case NivelRiesgo.medio:
         return (
           color: Colores.advertencia,
           icono: Icons.warning_amber_rounded,
-          titulo: 'Hay elementos por revisar',
+          titulo: 'Revisa estas apps',
           subtitulo: atencion,
         );
       case NivelRiesgo.alto:
         return (
           color: Colores.peligro,
           icono: Icons.gpp_bad,
-          titulo: 'Se detectaron riesgos altos',
+          titulo: 'Hay riesgos altos',
           subtitulo: atencion,
         );
     }
@@ -142,7 +141,6 @@ class PantallaInicio extends StatelessWidget {
           children: [
             const EncabezadoPantalla(
               titulo: 'Antivirus',
-              subtitulo: 'Protección de tu dispositivo',
             ),
             const SizedBox(height: 20),
             Container(
@@ -166,15 +164,17 @@ class PantallaInicio extends StatelessWidget {
                       color: Colores.textoPrincipal,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    estado.subtitulo,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colores.textoSecundario,
+                  if (estado.subtitulo != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      estado.subtitulo!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colores.textoSecundario,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),
@@ -246,7 +246,7 @@ class PantallaInicio extends StatelessWidget {
                   child: TarjetaModulo(
                     icono: Icons.visibility_off,
                     titulo: 'Stalkerware',
-                    descripcion: 'Detector de apps espía',
+                    descripcion: 'Apps espía',
                     alPulsar: alAbrirStalkerware,
                   ),
                 ),
@@ -259,7 +259,7 @@ class PantallaInicio extends StatelessWidget {
                   child: TarjetaModulo(
                     icono: Icons.download,
                     titulo: 'Descargas',
-                    descripcion: 'Revisar APK bajados',
+                    descripcion: 'APK descargados',
                     alPulsar: alAbrirDescargas,
                   ),
                 ),
@@ -268,7 +268,7 @@ class PantallaInicio extends StatelessWidget {
                   child: TarjetaModulo(
                     icono: Icons.dns,
                     titulo: 'Filtro DNS',
-                    descripcion: 'Dominios por app',
+                    descripcion: 'Dominios',
                     alPulsar: alAbrirFiltroDns,
                   ),
                 ),

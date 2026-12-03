@@ -25,8 +25,8 @@ class AuditorDispositivo {
     return VerificacionSeguridad(
       titulo: 'Bloqueo de pantalla',
       detalle: estado.bloqueoPantalla
-          ? 'Protegido con PIN, patrón o huella'
-          : 'Sin protección: cualquiera puede abrir el equipo',
+          ? 'Tiene PIN, patrón o huella'
+          : 'Sin bloqueo: cualquiera puede abrirlo',
       nivel: estado.bloqueoPantalla ? NivelRiesgo.bajo : NivelRiesgo.alto,
       icono: Icons.lock,
     );
@@ -42,7 +42,7 @@ class AuditorDispositivo {
     if (fecha == null) {
       return const VerificacionSeguridad(
         titulo: 'Actualizaciones de seguridad',
-        detalle: 'No se pudo conocer la fecha del último parche',
+        detalle: 'No se sabe la fecha del último parche',
         nivel: NivelRiesgo.medio,
         icono: Icons.system_update,
       );
@@ -69,7 +69,7 @@ class AuditorDispositivo {
     return VerificacionSeguridad(
       titulo: 'Depuración USB',
       detalle: estado.depuracionUsb
-          ? 'Activada: permite controlar el equipo por cable'
+          ? 'Activada'
           : 'Desactivada',
       nivel: estado.depuracionUsb ? NivelRiesgo.medio : NivelRiesgo.bajo,
       icono: Icons.usb,
@@ -82,7 +82,7 @@ class AuditorDispositivo {
     return VerificacionSeguridad(
       titulo: 'Opciones de desarrollador',
       detalle: estado.opcionesDesarrollador
-          ? 'Activadas: desactívalas si no las usas'
+          ? 'Activadas'
           : 'Desactivadas',
       nivel: estado.opcionesDesarrollador
           ? NivelRiesgo.medio
@@ -95,8 +95,8 @@ class AuditorDispositivo {
     return VerificacionSeguridad(
       titulo: 'Acceso root',
       detalle: estado.dispositivoRoot
-          ? 'Se encontraron señales de acceso root'
-          : 'No se encontraron señales de acceso root',
+          ? 'Tiene root'
+          : 'Sin root',
       nivel: estado.dispositivoRoot ? NivelRiesgo.alto : NivelRiesgo.bajo,
       icono: Icons.security,
     );

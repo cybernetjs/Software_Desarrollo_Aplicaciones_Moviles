@@ -38,8 +38,9 @@ class ContadorNivel extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            'Riesgo ${nivel.etiqueta.toLowerCase()}',
-            style: const TextStyle(fontSize: 12, color: Colores.textoSecundario),
+            nivel.etiqueta,
+            maxLines: 1,
+            style: const TextStyle(fontSize: 13, color: Colores.textoSecundario),
           ),
         ],
       ),
