@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'pantallas/pantalla_principal.dart';
+import 'servicios/base_firmas.dart';
 import 'tema/tema_aplicacion.dart';
 
 class Aplicacion extends StatelessWidget {
-  const Aplicacion({super.key});
+  const Aplicacion({super.key, this.baseFirmas = const BaseFirmas()});
+
+  final BaseFirmas baseFirmas;
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +15,7 @@ class Aplicacion extends StatelessWidget {
       title: 'Antivirus',
       debugShowCheckedModeBanner: false,
       theme: TemaAplicacion.oscuro,
-      home: const PantallaPrincipal(),
+      home: PantallaPrincipal(baseFirmas: baseFirmas),
     );
   }
 }

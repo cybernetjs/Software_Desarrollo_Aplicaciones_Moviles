@@ -1,4 +1,4 @@
-package com.example.sistema_tarea
+package com.cybernetjs.antivirus
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

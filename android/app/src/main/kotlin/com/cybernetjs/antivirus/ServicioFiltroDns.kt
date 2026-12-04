@@ -1,4 +1,4 @@
-package com.example.sistema_tarea
+package com.cybernetjs.antivirus
 
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -22,8 +22,8 @@ import java.util.concurrent.RejectedExecutionException
 
 class ServicioFiltroDns : VpnService() {
     companion object {
-        const val ACCION_INICIAR = "com.example.sistema_tarea.dns.INICIAR"
-        const val ACCION_DETENER = "com.example.sistema_tarea.dns.DETENER"
+        const val ACCION_INICIAR = "com.cybernetjs.antivirus.dns.INICIAR"
+        const val ACCION_DETENER = "com.cybernetjs.antivirus.dns.DETENER"
         const val DESCONOCIDA = "desconocida"
         private const val DIRECCION_TUNEL = "10.255.1.1"
         private const val SERVIDOR_FALSO = "10.255.1.2"

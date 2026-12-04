@@ -1,4 +1,4 @@
-package com.example.sistema_tarea
+package com.cybernetjs.antivirus
 
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -9,8 +9,8 @@ import java.io.IOException
 
 class ServicioFirewall : VpnService() {
     companion object {
-        const val ACCION_INICIAR = "com.example.sistema_tarea.firewall.INICIAR"
-        const val ACCION_DETENER = "com.example.sistema_tarea.firewall.DETENER"
+        const val ACCION_INICIAR = "com.cybernetjs.antivirus.firewall.INICIAR"
+        const val ACCION_DETENER = "com.cybernetjs.antivirus.firewall.DETENER"
 
         @Volatile
         var enEjecucion = false

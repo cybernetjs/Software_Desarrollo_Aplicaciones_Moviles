@@ -10,6 +10,8 @@ import '../controladores/controlador_firewall.dart';
 import '../controladores/controlador_stalkerware.dart';
 import '../controladores/controlador_vigilancia.dart';
 import '../controladores/controlador_wifi.dart';
+import '../servicios/analizador_apk.dart';
+import '../servicios/base_firmas.dart';
 import 'pantalla_aplicaciones.dart';
 import 'pantalla_descargas.dart';
 import 'pantalla_dispositivo.dart';
@@ -21,7 +23,9 @@ import 'pantalla_stalkerware.dart';
 import 'pantalla_wifi.dart';
 
 class PantallaPrincipal extends StatefulWidget {
-  const PantallaPrincipal({super.key});
+  const PantallaPrincipal({super.key, this.baseFirmas = const BaseFirmas()});
+
+  final BaseFirmas baseFirmas;
 
   @override
   State<PantallaPrincipal> createState() => _EstadoPantallaPrincipal();
@@ -49,10 +53,14 @@ class _EstadoPantallaPrincipal extends State<PantallaPrincipal>
     _controladorDispositivo = ControladorDispositivo()..revisar();
     _controladorWifi = ControladorWifi();
     _controladorFirewall = ControladorFirewall()..cargar();
-    _controladorApk = ControladorApk();
+    _controladorApk = ControladorApk(
+      analizador: AnalizadorApk(baseFirmas: widget.baseFirmas),
+    );
     _controladorVigilancia = ControladorVigilancia()..cargar();
     _controladorStalkerware = ControladorStalkerware();
-    _controladorDescargas = ControladorDescargas();
+    _controladorDescargas = ControladorDescargas(
+      analizador: AnalizadorApk(baseFirmas: widget.baseFirmas),
+    );
     _controladorFiltroDns = ControladorFiltroDns(
       alCambiarModo: _controladorFirewall.sincronizarEstado,
     );

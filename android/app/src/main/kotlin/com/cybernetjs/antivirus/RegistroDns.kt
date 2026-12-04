@@ -1,4 +1,4 @@
-package com.example.sistema_tarea
+package com.cybernetjs.antivirus
 
 object RegistroDns {
     private const val MAXIMO_ENTRADAS = 3000

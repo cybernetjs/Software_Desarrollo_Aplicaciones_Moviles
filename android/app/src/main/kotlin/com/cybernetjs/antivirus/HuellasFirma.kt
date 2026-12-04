@@ -1,4 +1,4 @@
-package com.example.sistema_tarea
+package com.cybernetjs.antivirus
 
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager

@@ -1,5 +1,5 @@
 name: sistema_tarea
-description: "A new Flutter project."
+description: "Antivirus y herramientas de seguridad para Android: apps, stalkerware, APK, Wi-Fi, firewall y filtro DNS."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -22,6 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/ioc.yaml
+    - assets/firmas_malware.txt
 
 flutter_launcher_icons:
   android: true
